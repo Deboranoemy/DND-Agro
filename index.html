@@ -6,20 +6,24 @@
   <title>DND Agro — Gestão Comercial & Escoamento para Propriedades Rurais</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-obsidian: #0d0c0a;
-      --bg-charcoal: #151310;
-      --bg-card: #1b1814;
-      --paper-cream: #f3ead8;
-      --paper-soft: #d8ccb4;
-      --gold: #c9a24b;
-      --gold-bright: #e4c16e;
-      --gold-muted: rgba(201, 162, 75, 0.32);
-      --rust-earth: #2a2218;
-      --text-muted: #b5a78e;
-      --border-gold: 1px solid rgba(201, 162, 75, 0.35);
+      /* Paleta Vintage + Agro (Papel antigo, verde-campo, terracota e ouro envelhecido) */
+      --paper-bg: #efe6d5;
+      --paper-surface: #f7f1e5;
+      --paper-card: #fbf7ef;
+      --forest-deep: #1e3327;
+      --forest-mid: #2c4938;
+      --terracotta: #8a4324;
+      --terracotta-dark: #683018;
+      --soil-ink: #231d16;
+      --soil-muted: #5c5142;
+      --gold-vintage: #b0862d;
+      --gold-light: #d6ad52;
+      --border-vintage: 1px solid rgba(35, 29, 22, 0.22);
+      --border-agro: 1px solid rgba(44, 73, 56, 0.28);
+      --shadow-paper: 0 10px 28px rgba(35, 29, 22, 0.08);
     }
 
     * {
@@ -33,24 +37,25 @@
     }
 
     body {
-      background-color: var(--bg-obsidian);
-      color: var(--paper-cream);
+      background-color: var(--paper-bg);
+      color: var(--soil-ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
       line-height: 1.65;
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(201, 162, 75, 0.11), transparent 55%),
+        radial-gradient(circle at 15% 10%, rgba(176, 134, 45, 0.12), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(44, 73, 56, 0.09), transparent 45%),
         repeating-linear-gradient(
           0deg,
-          rgba(255, 255, 255, 0.012) 0px,
-          rgba(255, 255, 255, 0.012) 1px,
+          rgba(35, 29, 22, 0.022) 0px,
+          rgba(35, 29, 22, 0.022) 1px,
           transparent 1px,
-          transparent 4px
+          transparent 5px
         );
     }
 
     h1, h2, h3, .font-display {
       font-family: 'Cinzel', serif;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
 
     .font-serif-vintage {
@@ -58,32 +63,56 @@
     }
 
     .container {
-      width: min(1140px, 92%);
+      width: min(1160px, 92%);
       margin: 0 auto;
     }
 
-    /* Moldura dupla rústica */
+    /* Moldura dupla de caderno / rótulo antigo */
     .vintage-frame {
-      border: var(--border-gold);
-      outline: 1px solid rgba(201, 162, 75, 0.14);
+      border: 1.5px solid var(--forest-mid);
+      outline: 1px solid rgba(176, 134, 45, 0.55);
       outline-offset: -7px;
+      box-shadow: var(--shadow-paper);
     }
 
-    /* Header */
+    /* Barra superior vintage agro */
+    .top-almanac-bar {
+      background: var(--forest-deep);
+      color: var(--paper-surface);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(214, 173, 82, 0.35);
+    }
+
+    .top-almanac-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-almanac-bar span {
+      opacity: 0.92;
+    }
+
+    /* Header & Barra de Menu */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(13, 12, 10, 0.92);
+      z-index: 60;
+      background: rgba(247, 241, 229, 0.96);
       backdrop-filter: blur(8px);
-      border-bottom: var(--border-gold);
+      border-bottom: 2px solid var(--forest-mid);
+      box-shadow: 0 4px 16px rgba(35, 29, 22, 0.07);
     }
 
     .nav-wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
+      padding: 12px 0;
       gap: 16px;
     }
 
@@ -92,15 +121,16 @@
       align-items: center;
       gap: 12px;
       text-decoration: none;
-      color: var(--paper-cream);
+      color: var(--soil-ink);
     }
 
     .brand-logo-slot {
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      background: var(--bg-card);
+      border: 2px solid var(--forest-mid);
+      box-shadow: inset 0 0 0 2px var(--gold-light);
+      background: var(--forest-deep);
       display: grid;
       place-items: center;
       overflow: hidden;
@@ -115,86 +145,258 @@
 
     .brand-name {
       font-family: 'Cinzel', serif;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 1.15rem;
-      color: var(--gold-bright);
+      color: var(--forest-deep);
       letter-spacing: 0.1em;
     }
 
     .brand-sub {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--text-muted);
+      letter-spacing: 0.15em;
+      color: var(--terracotta);
+      font-weight: 600;
     }
 
-    nav {
+    /* Navegação principal + Dropdown de Cadastros */
+    nav.main-nav {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
     }
 
-    nav a {
-      color: var(--paper-soft);
+    nav.main-nav > a,
+    .dropdown-toggle {
+      color: var(--soil-ink);
       text-decoration: none;
-      font-size: 0.88rem;
-      letter-spacing: 0.05em;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 6px 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       transition: color 0.2s ease;
     }
 
-    nav a:hover {
-      color: var(--gold-bright);
+    nav.main-nav > a:hover,
+    .dropdown-toggle:hover {
+      color: var(--terracotta);
     }
 
-    .btn-gold {
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 245px;
+      background: var(--paper-card);
+      border: 1.5px solid var(--forest-mid);
+      box-shadow: 0 14px 28px rgba(35, 29, 22, 0.16);
+      padding: 8px 0;
+      display: none;
+      z-index: 90;
+      border-radius: 2px;
+    }
+
+    .dropdown.open .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-label {
+      padding: 6px 14px 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-vintage);
+    }
+
+    .dropdown-menu button,
+    .dropdown-menu a {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      color: var(--soil-ink);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .dropdown-menu button:hover,
+    .dropdown-menu a:hover {
+      background: rgba(44, 73, 56, 0.1);
+      color: var(--forest-deep);
+    }
+
+    .tag-pill {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 2px;
+      background: rgba(138, 67, 36, 0.12);
+      color: var(--terracotta);
+      border: 1px solid rgba(138, 67, 36, 0.25);
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: var(--border-vintage);
+      margin: 6px 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Botão menu mobile */
+    .menu-toggle {
+      display: none;
+      background: var(--paper-card);
+      border: 1.5px solid var(--forest-mid);
+      color: var(--forest-deep);
+      padding: 8px 12px;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Gaveta mobile */
+    .mobile-drawer {
+      display: none;
+      background: var(--paper-surface);
+      border-top: 1px dashed var(--forest-mid);
+      padding: 16px 4% 22px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer a,
+    .mobile-drawer button.mobile-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      padding: 10px 4px;
+      color: var(--soil-ink);
+      text-decoration: none;
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(35, 29, 22, 0.12);
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+    }
+
+    .mobile-section-title {
+      margin-top: 10px;
+      margin-bottom: 4px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    /* Botões */
+    .btn-agro {
       display: inline-block;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #120f0a;
+      background: linear-gradient(135deg, var(--forest-mid), var(--forest-deep));
+      color: var(--paper-surface);
       font-weight: 700;
       text-decoration: none;
-      padding: 12px 24px;
+      padding: 12px 22px;
       border-radius: 2px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      border: 1px solid var(--gold-bright);
+      border: 1px solid var(--forest-deep);
       cursor: pointer;
       transition: transform 0.2s ease, filter 0.2s ease;
     }
 
-    .btn-gold:hover {
+    .btn-agro:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .btn-terracotta {
+      display: inline-block;
+      background: linear-gradient(135deg, #9d4d2a, var(--terracotta));
+      color: var(--paper-surface);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--terracotta-dark);
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-terracotta:hover {
       transform: translateY(-1px);
       filter: brightness(1.06);
     }
 
     .btn-outline {
       display: inline-block;
-      background: transparent;
-      color: var(--gold-bright);
+      background: rgba(251, 247, 239, 0.75);
+      color: var(--forest-deep);
       text-decoration: none;
-      padding: 12px 24px;
+      padding: 12px 22px;
       border-radius: 2px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      border: var(--border-gold);
+      border: 1.5px solid var(--forest-mid);
+      cursor: pointer;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
     .btn-outline:hover {
-      background: rgba(201, 162, 75, 0.12);
+      background: rgba(44, 73, 56, 0.1);
     }
 
     /* Hero */
     .hero {
-      padding: 76px 0 68px;
-      border-bottom: var(--border-gold);
+      padding: 64px 0 58px;
+      border-bottom: var(--border-agro);
     }
 
     .hero-box {
-      background: linear-gradient(160deg, rgba(27, 24, 20, 0.96), rgba(16, 14, 11, 0.98));
-      padding: clamp(32px, 6vw, 72px);
+      background:
+        linear-gradient(165deg, rgba(251, 247, 239, 0.96), rgba(236, 225, 203, 0.96));
+      padding: clamp(30px, 6vw, 66px);
       text-align: center;
       position: relative;
     }
@@ -202,33 +404,36 @@
     .est-badge {
       display: inline-block;
       padding: 6px 16px;
-      border: var(--border-gold);
-      color: var(--gold-bright);
-      font-size: 0.75rem;
-      letter-spacing: 0.22em;
+      border: 1px solid var(--gold-vintage);
+      color: var(--terracotta);
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      margin-bottom: 22px;
-      background: rgba(201, 162, 75, 0.07);
+      margin-bottom: 20px;
+      background: rgba(176, 134, 45, 0.1);
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4.5vw, 3.4rem);
-      color: var(--paper-cream);
+      font-size: clamp(1.9rem, 4.4vw, 3.25rem);
+      color: var(--soil-ink);
       line-height: 1.2;
       margin-bottom: 18px;
     }
 
     .hero h1 span {
-      color: var(--gold-bright);
+      color: var(--forest-deep);
+      border-bottom: 2px solid var(--gold-vintage);
     }
 
     .hero-lead {
-      max-width: 720px;
-      margin: 0 auto 32px;
+      max-width: 730px;
+      margin: 0 auto 30px;
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.25rem, 2.2vw, 1.55rem);
-      color: var(--paper-soft);
+      font-size: clamp(1.28rem, 2.2vw, 1.58rem);
+      color: var(--soil-muted);
       font-style: italic;
+      font-weight: 600;
     }
 
     .hero-actions {
@@ -236,15 +441,15 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 42px;
+      margin-bottom: 40px;
     }
 
     .hero-metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
-      border-top: var(--border-gold);
-      padding-top: 28px;
+      border-top: 1px dashed rgba(35, 29, 22, 0.28);
+      padding-top: 26px;
       text-align: center;
     }
 
@@ -252,29 +457,30 @@
       display: block;
       font-family: 'Cinzel', serif;
       font-size: 1.35rem;
-      color: var(--gold-bright);
+      color: var(--terracotta);
     }
 
     .metric span {
-      font-size: 0.85rem;
-      color: var(--text-muted);
+      font-size: 0.86rem;
+      color: var(--soil-muted);
     }
 
     /* Seções */
     section {
-      padding: 72px 0;
-      border-bottom: 1px solid rgba(201, 162, 75, 0.16);
+      padding: 68px 0;
+      border-bottom: 1px solid rgba(35, 29, 22, 0.14);
     }
 
     .section-header {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 46px;
+      max-width: 700px;
+      margin: 0 auto 42px;
     }
 
     .section-kicker {
-      color: var(--gold);
-      font-size: 0.78rem;
+      color: var(--terracotta);
+      font-weight: 700;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.2em;
       margin-bottom: 8px;
@@ -282,24 +488,24 @@
     }
 
     .section-header h2 {
-      font-size: clamp(1.5rem, 3vw, 2.25rem);
-      color: var(--paper-cream);
+      font-size: clamp(1.48rem, 3vw, 2.2rem);
+      color: var(--forest-deep);
       margin-bottom: 12px;
     }
 
-    .divider-gold {
-      width: 90px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+    .divider-vintage {
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-vintage), var(--forest-mid), var(--gold-vintage), transparent);
       margin: 0 auto 14px;
     }
 
     .section-header p {
-      color: var(--text-muted);
+      color: var(--soil-muted);
       font-size: 0.98rem;
     }
 
-    /* Grids */
+    /* Grids & Cards */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -307,22 +513,25 @@
     }
 
     .card {
-      background: var(--bg-card);
-      border: var(--border-gold);
+      background: var(--paper-card);
+      border: 1px solid rgba(35, 29, 22, 0.2);
+      border-top: 3px solid var(--forest-mid);
       padding: 28px;
       border-radius: 2px;
+      box-shadow: var(--shadow-paper);
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
     .card:hover {
       transform: translateY(-3px);
-      border-color: var(--gold-bright);
+      border-top-color: var(--terracotta);
     }
 
     .card-num {
       font-family: 'Cinzel', serif;
-      color: var(--gold);
-      font-size: 0.85rem;
+      color: var(--terracotta);
+      font-weight: 700;
+      font-size: 0.82rem;
       letter-spacing: 0.14em;
       margin-bottom: 10px;
       display: block;
@@ -330,13 +539,58 @@
 
     .card h3 {
       font-size: 1.12rem;
-      color: var(--gold-bright);
+      color: var(--forest-deep);
       margin-bottom: 12px;
     }
 
     .card p {
-      color: var(--paper-soft);
+      color: var(--soil-muted);
       font-size: 0.94rem;
+    }
+
+    /* Faixa de Cadastros Rápidos (CAR, PRONAF, CNPJ e expansíveis) */
+    .registry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .registry-card {
+      background: var(--paper-surface);
+      border: 1.5px solid rgba(44, 73, 56, 0.35);
+      padding: 22px;
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .registry-card.placeholder-slot {
+      border-style: dashed;
+      background: rgba(251, 247, 239, 0.55);
+    }
+
+    .registry-code {
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      letter-spacing: 0.12em;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .registry-card h3 {
+      font-size: 1.05rem;
+      color: var(--forest-deep);
+      margin-bottom: 8px;
+    }
+
+    .registry-card p {
+      font-size: 0.88rem;
+      color: var(--soil-muted);
     }
 
     /* Metodologia em 4 etapas */
@@ -347,35 +601,35 @@
     }
 
     .step-box {
-      background: var(--bg-charcoal);
-      border: var(--border-gold);
+      background: var(--paper-card);
+      border: 1px solid rgba(35, 29, 22, 0.22);
       padding: 24px 20px;
-      position: relative;
+      box-shadow: var(--shadow-paper);
     }
 
     .step-tag {
       font-family: 'Cinzel', serif;
       font-size: 1.5rem;
-      color: var(--gold);
+      font-weight: 700;
+      color: var(--terracotta);
       margin-bottom: 8px;
       display: block;
     }
 
     .step-box h3 {
       font-size: 1rem;
-      color: var(--paper-cream);
+      color: var(--forest-deep);
       margin-bottom: 8px;
     }
 
     .step-box p {
       font-size: 0.88rem;
-      color: var(--text-muted);
+      color: var(--soil-muted);
     }
 
     /* Contato */
     .contact-box {
-      background: var(--bg-card);
-      border: var(--border-gold);
+      background: var(--paper-card);
       padding: clamp(28px, 5vw, 48px);
       display: grid;
       grid-template-columns: 1fr 1.1fr;
@@ -384,30 +638,30 @@
     }
 
     .contact-info h3 {
-      color: var(--gold-bright);
+      color: var(--forest-deep);
       font-size: 1.35rem;
       margin-bottom: 12px;
     }
 
     .contact-info p {
-      color: var(--paper-soft);
+      color: var(--soil-muted);
       margin-bottom: 18px;
       font-size: 0.95rem;
     }
 
     .contact-list {
       list-style: none;
-      color: var(--text-muted);
+      color: var(--soil-muted);
       font-size: 0.9rem;
     }
 
     .contact-list li {
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(201, 162, 75, 0.14);
+      padding: 9px 0;
+      border-bottom: 1px dashed rgba(35, 29, 22, 0.22);
     }
 
     .contact-list strong {
-      color: var(--gold-bright);
+      color: var(--terracotta);
     }
 
     form {
@@ -416,19 +670,20 @@
     }
 
     label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--gold-bright);
+      color: var(--forest-deep);
       display: block;
       margin-bottom: 5px;
     }
 
     input, select, textarea {
       width: 100%;
-      background: var(--bg-obsidian);
-      border: 1px solid rgba(201, 162, 75, 0.35);
-      color: var(--paper-cream);
+      background: var(--paper-surface);
+      border: 1px solid rgba(35, 29, 22, 0.32);
+      color: var(--soil-ink);
       padding: 11px 13px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.92rem;
@@ -437,42 +692,116 @@
 
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: var(--gold-bright);
+      border-color: var(--forest-mid);
+      box-shadow: 0 0 0 2px rgba(44, 73, 56, 0.14);
     }
 
     .form-status {
       font-size: 0.88rem;
-      color: var(--gold-bright);
+      font-weight: 600;
+      color: var(--forest-deep);
       min-height: 20px;
+    }
+
+    /* Modal de Cadastro (CAR / PRONAF / CNPJ / Outras) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 29, 22, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 120;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: min(540px, 100%);
+      background: var(--paper-card);
+      border: 2px solid var(--forest-deep);
+      outline: 1px solid var(--gold-vintage);
+      outline-offset: -6px;
+      padding: 28px;
+      border-radius: 2px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(35, 29, 22, 0.25);
+    }
+
+    .modal-head h3 {
+      font-size: 1.1rem;
+      color: var(--forest-deep);
+    }
+
+    .modal-close {
+      background: none;
+      border: 1px solid rgba(35, 29, 22, 0.3);
+      color: var(--soil-ink);
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      font-weight: 700;
+      border-radius: 2px;
+    }
+
+    .modal-desc {
+      font-size: 0.9rem;
+      color: var(--soil-muted);
+      margin-bottom: 16px;
     }
 
     /* Footer */
     footer {
       padding: 36px 0;
       text-align: center;
-      color: var(--text-muted);
+      color: var(--paper-surface);
       font-size: 0.85rem;
-      background: #090807;
+      background: var(--forest-deep);
+      border-top: 3px solid var(--gold-vintage);
     }
 
     footer strong {
-      color: var(--gold-bright);
+      color: var(--gold-light);
       font-family: 'Cinzel', serif;
       letter-spacing: 0.08em;
     }
 
     /* Responsivo */
+    @media (max-width: 1024px) {
+      .registry-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 900px) {
       .grid-3, .steps-grid, .contact-box {
         grid-template-columns: 1fr;
       }
-      nav {
+      nav.main-nav,
+      .header-actions .btn-agro {
         display: none;
+      }
+      .menu-toggle {
+        display: inline-block;
       }
     }
 
     @media (max-width: 600px) {
-      .hero-metrics {
+      .hero-metrics,
+      .registry-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -480,13 +809,20 @@
 </head>
 <body>
 
+  <div class="top-almanac-bar">
+    <div class="container top-almanac-inner">
+      <span>CADERNO DE CAMPO &amp; GESTÃO RURAL • DND AGRO</span>
+      <span>CADASTROS: CAR • PRONAF • CNPJ</span>
+    </div>
+  </div>
+
   <header>
     <div class="container nav-wrap">
       <a href="#" class="brand">
         <div class="brand-logo-slot" title="Substitua por logo.png no repositório">
           <!-- Quando subir sua logo como logo.png, descomente a linha abaixo e remova o SVG -->
           <!-- <img src="logo.png" alt="Logo DND Agro"> -->
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e4c16e" stroke-width="1.6">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d6ad52" stroke-width="1.7">
             <path d="M12 3v18M5 8c2.5 0 4.5 1.5 7 3.5C14.5 9.5 16.5 8 19 8M6 15c2.5 0 4.5 1.2 6 2.8 1.5-1.6 3.5-2.8 6-2.8"/>
           </svg>
         </div>
@@ -496,14 +832,76 @@
         </div>
       </a>
 
-      <nav>
+      <!-- Barra de Menu Principal -->
+      <nav class="main-nav" aria-label="Menu principal">
         <a href="#gargalos">Gargalos</a>
         <a href="#atuacao">Atuação</a>
         <a href="#metodo">Como Trabalhamos</a>
+
+        <!-- Menu suspenso de Cadastros -->
+        <div class="dropdown" id="cadastrosDropdown">
+          <button type="button" class="dropdown-toggle" id="cadastrosBtn" aria-expanded="false" aria-controls="cadastrosMenu">
+            Cadastros <span aria-hidden="true">▾</span>
+          </button>
+          <div class="dropdown-menu" id="cadastrosMenu" role="menu">
+            <div class="dropdown-label">Cadastrar Usuário / Fazenda</div>
+            <button type="button" data-open-modal="car">
+              <span>Cadastrar por CAR</span>
+              <span class="tag-pill">Ambiental</span>
+            </button>
+            <button type="button" data-open-modal="pronaf">
+              <span>Cadastro PRONAF</span>
+              <span class="tag-pill">Familiar</span>
+            </button>
+            <button type="button" data-open-modal="cnpj">
+              <span>Cadastrar por CNPJ</span>
+              <span class="tag-pill">Empresa</span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-label">Outras Opções (Expansível)</div>
+            <button type="button" data-open-modal="outras">
+              <span>Outras Opções de Cadastro</span>
+              <span class="tag-pill">+ Novo</span>
+            </button>
+            <a href="#cadastros">Ver Painel de Cadastros</a>
+          </div>
+        </div>
+
         <a href="#contato">Contato</a>
       </nav>
 
-      <a href="#contato" class="btn-gold">Diagnóstico</a>
+      <div class="header-actions">
+        <a href="#contato" class="btn-agro">Diagnóstico</a>
+        <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-expanded="false">
+          ☰ Menu
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#gargalos" class="mobile-link">Gargalos</a>
+      <a href="#atuacao" class="mobile-link">Atuação</a>
+      <a href="#metodo" class="mobile-link">Como Trabalhamos</a>
+      <a href="#contato" class="mobile-link">Contato</a>
+
+      <div class="mobile-section-title">Cadastros da Propriedade</div>
+      <button type="button" class="mobile-item" data-open-modal="car">
+        <span>Cadastrar por CAR</span>
+        <span class="tag-pill">CAR</span>
+      </button>
+      <button type="button" class="mobile-item" data-open-modal="pronaf">
+        <span>Cadastro PRONAF</span>
+        <span class="tag-pill">PRONAF</span>
+      </button>
+      <button type="button" class="mobile-item" data-open-modal="cnpj">
+        <span>Cadastrar por CNPJ</span>
+        <span class="tag-pill">CNPJ</span>
+      </button>
+      <button type="button" class="mobile-item" data-open-modal="outras">
+        <span>Outras Opções de Cadastro</span>
+        <span class="tag-pill">+ Opções</span>
+      </button>
     </div>
   </header>
 
@@ -516,7 +914,8 @@
           A DND Agro estrutura a gestão comercial de propriedades rurais que enfrentam dificuldades em vendas, dependência de poucos compradores ou perda de margem na porteira.
         </p>
         <div class="hero-actions">
-          <a href="#contato" class="btn-gold">Solicitar Avaliação da Propriedade</a>
+          <a href="#contato" class="btn-agro">Solicitar Avaliação da Propriedade</a>
+          <button type="button" class="btn-terracotta" data-open-modal="car">Cadastrar por CAR / PRONAF / CNPJ</button>
           <a href="#atuacao" class="btn-outline">Conhecer a Gestão</a>
         </div>
         <div class="hero-metrics">
@@ -537,12 +936,62 @@
     </div>
   </section>
 
+  <!-- Seção dedicada aos Cadastros (CAR, PRONAF, CNPJ + espaço para futuras opções) -->
+  <section id="cadastros">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Registro &amp; Enquadramento Rural</span>
+        <h2>Cadastros da Propriedade e do Produtor</h2>
+        <div class="divider-vintage"></div>
+        <p>Acesse os fluxos de cadastro por CAR, PRONAF ou CNPJ — com espaço preparado para adicionar novas opções quando precisar.</p>
+      </div>
+
+      <div class="registry-grid">
+        <div class="registry-card">
+          <div>
+            <span class="registry-code">01 // CADASTRO AMBIENTAL RURAL</span>
+            <h3>Cadastrar por CAR</h3>
+            <p>Vincule o usuário e a propriedade pelo código do CAR, área produtiva e localização.</p>
+          </div>
+          <button type="button" class="btn-agro" data-open-modal="car">Abrir Cadastro CAR</button>
+        </div>
+
+        <div class="registry-card">
+          <div>
+            <span class="registry-code">02 // AGRICULTURA FAMILIAR</span>
+            <h3>Cadastro PRONAF</h3>
+            <p>Registre dados de enquadramento, DAP/CAF e linha de produção da agricultura familiar.</p>
+          </div>
+          <button type="button" class="btn-agro" data-open-modal="pronaf">Abrir Cadastro PRONAF</button>
+        </div>
+
+        <div class="registry-card">
+          <div>
+            <span class="registry-code">03 // PESSOA JURÍDICA</span>
+            <h3>Cadastrar por CNPJ</h3>
+            <p>Cadastre fazendas, agroindústrias, cooperativas ou empresas rurais com CNPJ.</p>
+          </div>
+          <button type="button" class="btn-agro" data-open-modal="cnpj">Abrir Cadastro CNPJ</button>
+        </div>
+
+        <div class="registry-card placeholder-slot">
+          <div>
+            <span class="registry-code">04 // EXPANSÃO FUTURA</span>
+            <h3>Outras Opções</h3>
+            <p>Espaço reservado para novas modalidades de cadastro que você quiser incluir depois (ex.: ITR, CCIR, CPF, Cooperado).</p>
+          </div>
+          <button type="button" class="btn-outline" data-open-modal="outras">Ver / Adicionar Opção</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="gargalos">
     <div class="container">
       <div class="section-header">
         <span class="section-kicker">Onde o Negócio Trava</span>
         <h2>Dores Comuns na Comercialização Rural</h2>
-        <div class="divider-gold"></div>
+        <div class="divider-vintage"></div>
         <p>Muitas propriedades têm boa produção, mas perdem dinheiro na hora de negociar, escoar ou fechar contratos.</p>
       </div>
 
@@ -571,7 +1020,7 @@
       <div class="section-header">
         <span class="section-kicker">A Solução DND Agro</span>
         <h2>Gestão Prática da Porteira ao Mercado</h2>
-        <div class="divider-gold"></div>
+        <div class="divider-vintage"></div>
         <p>Unimos organização de gestão rural com foco comercial para transformar produção estagnada em vendas recorrentes.</p>
       </div>
 
@@ -600,7 +1049,7 @@
       <div class="section-header">
         <span class="section-kicker">Passo a Passo</span>
         <h2>Como Atuamos na Propriedade</h2>
-        <div class="divider-gold"></div>
+        <div class="divider-vintage"></div>
         <p>Um processo direto, pé no chão e adaptado à realidade de cada operação agrícola ou pecuária.</p>
       </div>
 
@@ -667,7 +1116,7 @@
             <label for="mensagem">Qual a principal dificuldade em vendas hoje?</label>
             <textarea id="mensagem" name="mensagem" rows="3" required placeholder="Ex.: dificuldade de fechar bons preços, poucos compradores, giro de estoque..."></textarea>
           </div>
-          <button type="submit" class="btn-gold">Preparar Mensagem para WhatsApp</button>
+          <button type="submit" class="btn-agro">Preparar Mensagem para WhatsApp</button>
           <div class="form-status" id="formStatus"></div>
         </form>
       </div>
@@ -681,10 +1130,167 @@
     </div>
   </footer>
 
+  <!-- Modal interativo para CAR, PRONAF, CNPJ e Outras Opções -->
+  <div class="modal-backdrop" id="cadastroModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="modalTitle">Cadastro Rural</h3>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Fechar">✕</button>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <form id="modalCadastroForm">
+        <div>
+          <label for="cadUsuario">Nome do Usuário / Produtor</label>
+          <input type="text" id="cadUsuario" required placeholder="Ex.: Maria Oliveira" />
+        </div>
+
+        <div id="dynamicIdentifierField">
+          <label id="identLabel" for="cadIdentificador">Código CAR</label>
+          <input type="text" id="cadIdentificador" required placeholder="Ex.: PR-4115200-..." />
+        </div>
+
+        <div id="extraOptionSelectWrap" style="display: none;">
+          <label for="extraOptionSelect">Escolha ou Descreva uma Nova Opção</label>
+          <select id="extraOptionSelect">
+            <option value="Cadastro por CPF + CCIR/ITR">Cadastro por CPF + CCIR / ITR</option>
+            <option value="Cadastro de Cooperativa / Associação">Cadastro de Cooperativa / Associação</option>
+            <option value="Cadastro de Comprador / Parceiro">Cadastro de Comprador / Parceiro</option>
+            <option value="Outra modalidade personalizada">Outra modalidade personalizada</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="cadObs">Observações da Propriedade</label>
+          <textarea id="cadObs" rows="2" placeholder="Ex.: Município, área aproximada, cultura principal..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-terracotta">Salvar Rascunho de Cadastro</button>
+        <div class="form-status" id="modalStatus"></div>
+      </form>
+    </div>
+  </div>
+
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Troque o número abaixo (com DDI 55 + DDD + número, só dígitos) para ativar o envio direto no WhatsApp
+    // Dropdown de Cadastros no menu superior
+    const dropdown = document.getElementById('cadastrosDropdown');
+    const dropdownBtn = document.getElementById('cadastrosBtn');
+
+    dropdownBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dropdown.classList.toggle('open');
+      dropdownBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove('open');
+        dropdownBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Menu mobile
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      mobileMenuBtn.textContent = isOpen ? '✕ Fechar' : '☰ Menu';
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuBtn.textContent = '☰ Menu';
+      });
+    });
+
+    // Modal para CAR, PRONAF, CNPJ e Outras Opções
+    const modal = document.getElementById('cadastroModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const identLabel = document.getElementById('identLabel');
+    const cadIdentificador = document.getElementById('cadIdentificador');
+    const extraWrap = document.getElementById('extraOptionSelectWrap');
+    const modalStatus = document.getElementById('modalStatus');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    const cadastroConfigs = {
+      car: {
+        title: 'Cadastrar Usuário pelo CAR',
+        desc: 'Preencha os dados iniciais para registrar a propriedade a partir do Cadastro Ambiental Rural (CAR).',
+        label: 'Número / Código do CAR',
+        placeholder: 'Ex.: PR-4115200-0123456789ABCDEF...',
+        showExtra: false
+      },
+      pronaf: {
+        title: 'Cadastro via PRONAF',
+        desc: 'Informe os dados do agricultor familiar e identificação PRONAF / CAF para enquadramento.',
+        label: 'Número PRONAF / CAF ou Declaração',
+        placeholder: 'Ex.: PRONAF-000000 / CAF-0000',
+        showExtra: false
+      },
+      cnpj: {
+        title: 'Cadastrar Usuário pelo CNPJ',
+        desc: 'Cadastre a pessoa jurídica, fazenda empresarial ou agroindústria utilizando o CNPJ.',
+        label: 'CNPJ da Empresa / Propriedade',
+        placeholder: 'Ex.: 00.000.000/0001-00',
+        showExtra: false
+      },
+      outras: {
+        title: 'Outras Opções de Cadastro',
+        desc: 'Selecione ou prepare uma nova opção de cadastro para expandir o sistema conforme sua necessidade.',
+        label: 'Identificador / Documento Principal',
+        placeholder: 'Ex.: CPF, CCIR, Matrícula ou Código Interno',
+        showExtra: true
+      }
+    };
+
+    function openCadastroModal(type) {
+      const cfg = cadastroConfigs[type] || cadastroConfigs.outras;
+      modalTitle.textContent = cfg.title;
+      modalDesc.textContent = cfg.desc;
+      identLabel.textContent = cfg.label;
+      cadIdentificador.placeholder = cfg.placeholder;
+      cadIdentificador.value = '';
+      extraWrap.style.display = cfg.showExtra ? 'block' : 'none';
+      modalStatus.textContent = '';
+      dropdown.classList.remove('open');
+      mobileDrawer.classList.remove('open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      mobileMenuBtn.textContent = '☰ Menu';
+      modal.classList.add('open');
+      setTimeout(() => document.getElementById('cadUsuario').focus(), 50);
+    }
+
+    document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openCadastroModal(btn.getAttribute('data-open-modal'));
+      });
+    });
+
+    closeModalBtn.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    document.getElementById('modalCadastroForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const usuario = document.getElementById('cadUsuario').value.trim();
+      const doc = cadIdentificador.value.trim();
+      const extra = extraWrap.style.display === 'block'
+        ? ` [${document.getElementById('extraOptionSelect').value}]`
+        : '';
+
+      modalStatus.textContent = `Rascunho registrado para ${usuario}${extra} (${doc}). Pronto para conectar ao seu backend/banco de dados.`;
+      e.target.reset();
+    });
+
+    // Formulário de contato / WhatsApp
     const WHATSAPP_NUMBER = "5544999985942";
 
     document.getElementById('contactForm').addEventListener('submit', function (e) {
